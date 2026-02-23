@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+</head>
+
+<body>
+    <input type="file" name="E" id="test" />
+
+    <pre id="file-content"></pre>
+
+    <script>
+        const fileSelector = document.getElementById("test");
+        const fileContentDisplay = document.getElementById("file-content");
+        fileSelector.addEventListener("change", ReadFile);
+
+        function ReadFile(event) {
+            const file = event.target.files[0]; // Select first file
+
+            if (!file) {
+                console.log("No file selected");
+                return;
+            }
+
+            const reader = new FileReader(); // Create new instance of FileReader in reader
+
+            reader.onloadend = function () { // 
+                //   console.log("Loaded: " + reader.readyState);
+                //   console.log("Data: " + reader.result);
+                const RawData = new Uint8Array(reader.result);
+                const myData = Array.from(RawData).map(function (x) {
+                    if ((x >= 97 && x <= 122) || (x >= 65 && x <= 90)) {
+                        x = x + 6;
+                    }
+                    return String.fromCharCode(x);
+                });
+                console.log(myData.join('')) // write outout and separate them with ' '
+            };
+            reader.readAsArrayBuffer(file); // read file
+        };
+    </script>
+</body>
+
+</html>

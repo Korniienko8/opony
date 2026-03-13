@@ -8,7 +8,7 @@ body {
 }
 
  footer {
-    background-color: #7986CB;
+    background-color: #283593;
     color: white;
     text-align: center;
     padding: 20px;
@@ -23,6 +23,9 @@ main {
 aside {
     background-color: #C5CAE9;
     padding: 20px;
+    overflow: auto;
+    height: 600px;
+    width: 40%;
 }
 
 .opona {
